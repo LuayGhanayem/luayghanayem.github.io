@@ -1,2 +1,3 @@
-# luayghanayem.github.io
-Chemical engineering portfolio: process design, heat transfer, and instrumentation projects
+# Luay Ghanayem
+
+My chemical engineering portfolio: https://luayghanayem.github.io

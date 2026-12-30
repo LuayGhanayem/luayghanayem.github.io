@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luay Ghanayem</title>
+<meta name="description" content="Luay Ghanayem, chemical engineering student at NC State University. Projects in separations, heat transfer and process design.">
+<link rel="canonical" href="https://luayghanayem.github.io/">
+<meta property="og:title" content="Luay Ghanayem">
+<meta property="og:description" content="Chemical engineering student at NC State. Projects in process design, heat transfer and instrumentation.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://luayghanayem.github.io/"><meta property="og:image" content="https://luayghanayem.github.io/headshot.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+/* Soft palette: beige ground, warm brown text, muted maroon accent, rounded corners everywhere */
+:root{color-scheme:light;--bg:#f7f0e6;--card:#fffaf3;--sand:#efe2d1;--tan:#dcc5ac;--ink:#46352c;--soft:#775f51;--line:#e6d6c3;--maroon:#8f4650;--rose:#efd9d5;--water:#4f7180;--gly:#8f4650;--r:24px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",Nunito,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.8vw,48px);font-weight:600}h3{font-size:22px;font-weight:600;margin-bottom:10px}
+p{margin:0 0 14px;max-width:66ch}ul{margin:0 0 14px;padding-left:20px;max-width:66ch}li{margin-bottom:7px}li::marker{color:var(--maroon)}
+a{color:var(--maroon);text-underline-offset:3px}a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--maroon);outline-offset:3px;border-radius:8px}
+figure{margin:0}strong{color:var(--maroon)}
+.band{padding:clamp(28px,4vw,52px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+.note{color:var(--soft);font-size:15px}.lead{font-size:19px;line-height:1.55;margin-top:14px}
+.js [data-view][hidden]{display:none}
+/* flow lines behind the page, and the sweep between pages */
+#flow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#veil{position:fixed;inset:0;z-index:20;visibility:hidden;pointer-events:none}#veil svg{position:absolute;inset:0;width:100%;height:100%}
+#veil-name{position:absolute;inset:0;display:grid;place-items:center;color:#fffaf3;font:500 clamp(30px,6vw,60px)/1.1 Fraunces,Georgia,serif;opacity:0;text-align:center;padding:20px}
+/* top bar */
+.bar-top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px max(5vw,16px)}
+.bar-top .in{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.bar-top a{color:var(--ink);text-decoration:none;font-weight:700;padding:10px 14px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center}
+.bar-top a:hover,.bar-top a[aria-current]{color:var(--maroon)}
+.bar-top nav{display:flex;gap:2px}.bar-top .who{padding-left:0;font-size:18px}
+/* home */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,48px);align-items:center}
+.me{display:block;width:min(100%,300px);height:auto;aspect-ratio:1;border-radius:50%;clip-path:circle(49%);justify-self:center}
+.gpa{font-weight:600}.gpa b{color:var(--maroon);font-weight:800}
+.links{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:8px}.links a{font-weight:700;padding:10px 0;min-height:44px}
+.plain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 44px;margin-top:clamp(36px,5vw,60px)}.plain p{margin:0}
+
+h1{font-size:clamp(42px,6.4vw,72px);font-weight:600;margin-bottom:14px}
+.split p{font-size:19px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btns a,.pager a{padding:11px 20px;font-weight:700;text-decoration:none;border-radius:99px;background:var(--sand);color:var(--ink)}
+.btns a:first-child,.pager a:last-child{background:var(--maroon);color:#fff}.btns a:hover,.pager a:hover{filter:brightness(.95)}
+.draw{margin-bottom:20px;background:var(--sand);border-radius:32px;padding:clamp(16px,3vw,32px)}.draw svg{display:block;width:100%;max-width:680px;margin:auto;height:auto}.draw figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;margin-top:24px}
+.cards a{grid-column:span 3;background:var(--card);border-radius:var(--r);overflow:hidden;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;transition:transform .2s}
+.cards a:hover{transform:translateY(-4px)}
+.cards .pic{height:240px;background:var(--sand);display:grid;grid-template:100%/100%;place-items:center;overflow:hidden}.cards .pic svg{height:100%;width:100%;padding:18px}
+.cards img{width:100%;height:100%;object-fit:cover}.cards img.fit{object-fit:contain;background:#fff;padding:14px}
+.cards img.part{background:var(--rose);padding:10px}
+.cards .num{font:600 clamp(30px,3.6vw,42px)/1.2 Fraunces,Georgia,serif;color:var(--maroon);text-align:center}.cards .num small{display:block;font-size:16px;font-weight:600;color:var(--soft)}
+.cards .txt{padding:20px 22px 22px;flex:1;display:flex;flex-direction:column}.cards p{margin:0 0 14px}.cards .txt span{margin-top:auto;font-weight:700;color:var(--maroon)}
+/* project pages */
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0 32px}
+.kpi>div{background:var(--rose);border-radius:var(--r);padding:20px 22px}
+.kpi b{display:block;font:600 clamp(26px,5vw,48px)/1.1 Fraunces,Georgia,serif;color:var(--maroon)}
+.kpi span{color:var(--soft);line-height:1.35;display:block;margin-top:6px;font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-bottom:20px}
+.two>div,.bars,.sheet,.code,.more,.proj,.panel{background:var(--card);border-radius:var(--r);padding:clamp(20px,3vw,30px)}
+.bars,.sheet,.code,.more,.panel{margin-bottom:20px}.two>div>:last-child,.code>:last-child,.panel>:last-child{margin-bottom:0}
+.two.more{background:none;padding:0}
+p+h3,ul+h3{margin-top:28px}
+.sub{font-size:28px;margin:44px 0 20px}
+.bar{margin-bottom:14px}.bar div{display:flex;justify-content:space-between;gap:12px;font-weight:600;line-height:1.3;margin-bottom:5px}.bar span:last-child{flex:none}
+.bar i{display:block;height:26px;background:var(--tan);border-radius:99px}.bar.on i{background:var(--maroon)}
+#catering .bar{margin-bottom:9px}#catering .bar i{height:16px}
+.sheet div{overflow-x:auto;background:#fff;border-radius:16px}.sheet img{display:block;width:100%;min-width:720px;height:auto;padding:16px}.sheet figcaption{margin-top:10px}
+.runs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 8px;max-width:440px}
+.runs i{height:42px;background:var(--tan);border-radius:12px}.runs i.x{background:none;border:2px dashed var(--soft)}
+.ax{display:flex;justify-content:space-between;max-width:440px;font-size:15px;color:var(--soft)}
+.ch{display:block;width:100%;height:auto;max-width:520px}.ch text{font:600 17px "Nunito Sans",Arial,sans-serif;fill:var(--soft)}
+.ch .ax2 path{stroke:var(--line);fill:none}.ch .id{stroke:var(--soft);stroke-width:2;stroke-dasharray:6 5}
+.ch .h{fill:var(--gly)}.ch .c{fill:var(--water)}.ch .ln{fill:none;stroke:var(--gly);stroke-width:2.5;stroke-linejoin:round}
+.ch .th{fill:var(--gly);font-weight:700}.ch .tc{fill:var(--water);font-weight:700}.two p{margin-top:8px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:26px 0 24px}.shots .wide{grid-column:1/-1}
+.shots figure,.parts figure{background:var(--card);border-radius:var(--r);overflow:hidden}
+.shots img,.parts img{display:block;width:100%;height:auto}.shots figcaption{line-height:1.45;padding:14px 20px 18px}
+.build{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;background:var(--card);border-radius:var(--r);overflow:hidden;margin-bottom:20px}.build img{display:block;width:100%;height:100%;object-fit:cover}.build figcaption{padding:clamp(20px,3vw,34px)}.build p{margin:0}
+.pair{margin-top:14px}.pair img{height:clamp(230px,42vw,460px);object-fit:cover;object-position:50% 70%}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:26px 0 36px}
+.parts img{background:var(--rose)}.parts h3{padding:18px 20px 0;margin-bottom:6px}.parts p{padding:0 20px;margin-bottom:6px}.parts p.note{padding-bottom:18px;margin:0}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;list-style:none;padding:0;margin:16px 0 20px;max-width:none}
+.flow li{background:var(--sand);border-radius:18px;padding:16px 18px;margin:0;position:relative}.flow li:nth-child(2){background:var(--rose)}
+.flow b{display:block;font:600 21px/1.2 Fraunces,Georgia,serif;margin-bottom:4px}
+.flow li+li::before{content:"";position:absolute;left:-26px;top:50%;width:11px;height:11px;margin-top:-6px;border:solid var(--maroon);border-width:3px 3px 0 0;border-radius:2px;transform:rotate(45deg)}
+.proj{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:10px 36px;margin-bottom:20px}.proj ul{margin:0}.proj .note{margin:0}#experience h2{margin-bottom:24px}
+.sk{margin:48px 0 20px!important}.skills{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}.skills>div{grid-column:span 2;background:var(--card);border-radius:var(--r);padding:24px 26px}.skills>div:nth-child(n+4){grid-column:span 3}.skills p{margin:0}.skills .tools{font-weight:700;color:var(--maroon);margin-bottom:8px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 28px;margin:22px 0 0}.facts dt{color:var(--soft);font-size:15px}.facts dd{margin:0;font-weight:700}
+@media(max-width:760px){.skills>div,.skills>div:nth-child(n+4){grid-column:1/-1}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pager{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:36px}
+main{min-height:calc(100vh - 190px)}
+.reach{margin-top:26px;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:860px){.reach{grid-template-columns:minmax(0,1fr)}}.reach a{font:600 20px/1.3 Fraunces,Georgia,serif;overflow-wrap:anywhere}
+footer{padding:24px max(5vw,16px);margin-top:24px}footer p{margin:auto;max-width:1120px;font-size:15px;color:var(--soft)}
+@media(max-width:860px){.cards a{grid-column:1/-1}.cards .pic{height:210px}}
+@media(max-width:760px){.split,.two,.parts,.proj,.plain,.build{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.flow li+li::before{left:50%;top:-26px;margin:0 0 0 -6px;transform:rotate(135deg)}.kpi{gap:10px}.kpi>div{padding:16px 13px;border-radius:18px}.kpi span{font-size:15px}.bar-top a{padding:8px 9px;font-size:14px;white-space:nowrap}.bar-top .who{display:none}.bar-top nav{flex:1;justify-content:space-between}.me{width:190px;order:-1;justify-self:start}}
+@media(max-width:600px){.shots:not(.pair){grid-template-columns:minmax(0,1fr)}.shots.pair{gap:12px}.pair figcaption{padding:12px 14px 14px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<canvas id="flow" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="#dcc5ac"/><path fill="#8f4650"/></svg><span id="veil-name"></span></div>
+<header class="bar-top"><div class="in"><a class="who" href="#home">Luay Ghanayem</a>
+<nav aria-label="Main"><a href="#home" data-for="home">Home</a><a href="#projects" data-for="projects">Projects</a><a href="#experience" data-for="experience">Experience</a><a href="#contact" data-for="contact">Contact</a></nav></div></header>
+<main>
+<section class="band" id="home" data-view><div class="in">
+<div class="split">
+<div><h1>Luay Ghanayem</h1>
+<p>I'm a chemical engineering junior at NC State University, graduating in May 2028.</p>
+<p class="gpa"><b>3.86</b> GPA, Dean's List</p>
+<div class="links"><a href="#projects">See my projects</a><a href="https://www.linkedin.com/in/luay-ghanayem-0021b02b8">LinkedIn</a><a href="#contact">Contact me</a></div></div>
+<img class="me" src="headshot.jpg" width="400" height="400" alt="Luay Ghanayem in a suit and tie">
+</div>
+<div class="plain">
+<div><h3>What I work on</h3><p>I like taking a real process, measuring it, and making it work better. My projects range from drying ethanol in Aspen Plus and modeling a heat exchanger to designing parts for a car that a chemical reaction stops. I even used the same thinking to cut food waste at my catering job.</p></div>
+<div><h3>What I'm looking for</h3><p>An internship in process engineering or manufacturing, ideally in downstream processing: purification, recovery and separations. I want to work on real equipment at large scale, learn from experienced engineers and help solve problems that matter to the plant.</p></div>
+<div><h3>Outside of class</h3><p>I like basketball (Hornets fan), watching the UFC, playing guitar, listening to music and watching movies. Avengers: Doomsday was a 4/10, by the way. I also like to say I'm a reader, but I'm only one for about a month a year.</p></div>
+</div>
+</div></section>
+<section class="band" id="projects" data-view><div class="in"><h2>Projects</h2><p class="lead">Pick one to open its page.</p><div class="cards">
+<a href="#distillation"><div class="pic"><img class="fit" src="aspen-flowsheet.png" alt="" loading="lazy"></div><div class="txt"><h3>Breaking the ethanol azeotrope</h3><p>A three column Aspen Plus design that reaches 99.1% ethanol with 58% less heat than my first try.</p><span>View project</span></div></a>
+<a href="#exchanger"><div class="pic"><img src="rig-exchanger.jpg" alt="" loading="lazy"></div><div class="txt"><h3>Heat exchanger digital twin</h3><p>A lab experiment and a model that predicts outlet temperatures within about 1.1 °C.</p><span>View project</span></div></a>
+<a href="#car"><div class="pic"><img class="fit part" src="part-box.png" alt="" loading="lazy"></div><div class="txt"><h3>Chem-E-Car</h3><p>3D printed parts and Arduino code for a car that a chemical reaction stops.</p><span>View project</span></div></a>
+<a href="#goniometer"><div class="pic"><img src="gon-instrument.jpg" alt="" loading="lazy"></div><div class="txt"><h3>FTA1000 goniometer restoration</h3><p>In development: a new control system and software for an out-of-service instrument, for under $100 in parts.</p><span>View project</span></div></a>
+<a href="#water"><div class="pic"><img src="water-fittings.jpg" alt="" loading="lazy"></div><div class="txt"><h3>Water distribution network</h3><p>A gravity-fed pipe grid that won first place in its category.</p><span>View project</span></div></a>
+<a href="#catering"><div class="pic"><div class="num">16.8% to 7.3%<small>food cost wasted</small></div></div><div class="txt"><h3>Cutting catering waste</h3><p>Tracking and an Excel Solver model for a weekly corporate lunch.</p><span>View project</span></div></a>
+</div></div></section>
+<section class="band" id="distillation" data-view><div class="in">
+<h2>Breaking the ethanol and water azeotrope</h2>
+<p class="lead">Ordinary distillation stops working at 89.4 mol% ethanol, but fuel ethanol has to be nearly water free. I designed a process that gets past that limit, then worked out what it costs to run.</p>
+<div class="kpi">
+<div><b>99.1%</b><span>ethanol purity, by mole</span></div>
+<div><b>58%</b><span>less heat than my first extractive design</span></div>
+<div><b>$0.053</b><span>utility cost per kg of ethanol</span></div>
+</div>
+<figure class="draw"><svg viewBox="0 0 700 500" role="img" aria-label="Flow diagram. Feed enters PRECOL. Concentrated ethanol goes to EXTRACT, which sends 99.1 percent ethanol out the top. RECOVERY separates water from glycol, and the glycol returns to EXTRACT.">
+<defs>
+<marker id="k" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5a4438"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4f7180"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8f4650"/></marker>
+<g id="col"><rect width="72" height="290" rx="34" fill="#fffaf3"/><path d="M48 4a34 34 0 0 1 24 30v222a34 34 0 0 1-24 30z" fill="#ecdfd0"/><path d="M0 50h14M0 82h14M0 114h14M0 146h14M0 178h14M0 210h14M0 242h14M58 66h14M58 98h14M58 130h14M58 162h14M58 194h14M58 226h14" stroke="#5a4438" stroke-width="3"/><rect width="72" height="290" rx="34" fill="none" stroke="#5a4438" stroke-width="5"/></g>
+</defs>
+<g fill="none" stroke-width="7" stroke-linejoin="round">
+<path d="M516 385V460H264V160H300" stroke="#8f4650" marker-end="url(#g)"/>
+<path d="M264 262V238" stroke="#efe2d1" stroke-width="13"/>
+<path d="M4 250H112" stroke="#5a4438" marker-end="url(#k)"/>
+<path d="M156 95V56H228V250H300" stroke="#5a4438" marker-end="url(#k)"/>
+<path d="M156 385V438" stroke="#4f7180" marker-end="url(#b)"/>
+<path d="M340 95V56H398" stroke="#5a4438" marker-end="url(#k)"/>
+<path d="M340 385V420H428V250H474" stroke="#8f4650" marker-end="url(#g)"/>
+<path d="M516 95V56H588" stroke="#4f7180" marker-end="url(#b)"/>
+</g>
+<use href="#col" x="120" y="95"/><use href="#col" x="304" y="95"/><use href="#col" x="480" y="95"/>
+<g font-family="Nunito,Arial,sans-serif" font-weight="700" font-size="25" fill="#5a4438">
+<g text-anchor="middle"><text transform="translate(165 240) rotate(-90)">PRECOL</text><text transform="translate(349 240) rotate(-90)">EXTRACT</text><text transform="translate(525 240) rotate(-90)">RECOVERY</text></g>
+<text x="2" y="206">Feed</text><text x="2" y="234">12%</text>
+<text x="330" y="36">99.1% ethanol</text>
+<text x="600" y="65" fill="#4f7180">Water</text>
+<text x="128" y="474" fill="#4f7180">Water</text>
+<text x="300" y="491" fill="#8f4650">Glycol recycle</text>
+</g>
+</svg><figcaption>How the three columns connect.</figcaption></figure>
+<div class="bars"><h3>Total reboiler duty, cal/s</h3>
+<div class="bar"><div><span>Single column, cannot pass the azeotrope</span><span>225,180</span></div><i style="width:28.7%"></i></div>
+<div class="bar"><div><span>First extractive design</span><span>785,089</span></div><i style="width:100%"></i></div>
+<div class="bar on"><div><span>Final three column design, 99.1 mol%</span><span>325,959</span></div><i style="width:41.5%"></i></div>
+<p class="note">The first extractive design is shown with its recycle loop open, because it never converged closed. The final design uses about 1.36 MW.</p></div>
+<figure class="sheet"><h3>The converged Aspen Plus flowsheet</h3>
+<div tabindex="0" role="group" aria-label="Flowsheet, scrolls sideways on small screens"><img src="aspen-flowsheet.png" width="2030" height="670" alt="Aspen Plus flowsheet. FEED enters PRECOL, AZEO goes to EXTRACT, BOTTOMS goes to RECOVERY, and recovered glycol passes through EGCOOL and MIXER back to EXTRACT."></div>
+<figcaption class="note">LIQUID-D is the ethanol product. EGREC is the recovered glycol, which is cooled, mixed with makeup and sent back to EXTRACT.</figcaption></figure>
+<h3 class="sub">The full story</h3>
+<div>
+<div class="two">
+<div><h3>More energy did not help</h3>
+<p>I modeled a single column with the NRTL property method, fed 100 kmol/hr of 12 mol% ethanol. Raising the reflux ratio from 2 to 12 only moved purity from 80.2 to 84.8 mol%, while reboiler duty more than tripled.</p>
+<p>Doubling the stages from 20 to 40 reached 86.6 mol% at almost the same duty. The column was limited by stages, not energy, and the azeotrope capped it either way.</p></div>
+<div><h3>The first extractive design failed</h3>
+<p>I fed the dilute stream straight into an extractive column with 60 kmol/hr of ethylene glycol. It passed 99.99 mol% with the recycle open, but the heat load was huge and the loop would not close:</p>
+<ul><li>Wegstein oscillated.</li><li>Broyden converged to a zero flow solution.</li><li>Glycol ran away, building up to 78.9 kmol/hr.</li></ul></div>
+<div><h3>Concentrate first, then extract</h3>
+<p>Following published industrial configurations, I split the job across three columns. PRECOL brings the feed close to the azeotrope. EXTRACT uses glycol to hold the water back so ethanol leaves the top. RECOVERY strips the water so the glycol can be cooled and reused.</p>
+<p>EXTRACT now handles about 12 kmol/hr instead of 100, which cut glycol circulation from 60 to about 5.5 kmol/hr.</p></div>
+<div><h3>Getting the recycle to converge</h3>
+<p>Specifying RECOVERY on bottoms rate instead of distillate rate stopped the runaway. Adding my own Broyden convergence block on the glycol loop did the rest.</p>
+<p>I then swept glycol from 3 to 8 kmol/hr and recommend 6 kmol/hr, a solvent to feed ratio of 0.50.</p></div>
+</div>
+<div class="two more"><div><h3>What it costs</h3>
+<p>I built an Excel model that turns each heat load into a yearly utility bill, using steam and cooling water prices from Turton et al., 5th ed. Each reboiler is matched to a steam pressure. The hottest runs at 197 °C and needs high pressure steam.</p>
+<p>The total is about $195,000 per year at 8,000 operating hours, 48% above conventional distillation alone. The comparison holds whether natural gas prices halve or double.</p></div><div><div class="bar on"><div><span>PRECOL</span><span>$131,729 per year</span></div><i style="width:100%"></i></div>
+<div class="bar"><div><span>EXTRACT</span><span>$47,768</span></div><i style="width:36.3%"></i></div>
+<div class="bar"><div><span>RECOVERY</span><span>$15,249</span></div><i style="width:11.6%"></i></div>
+</div></div>
+<div class="more"><h3>What I would do next</h3>
+<ul><li>Preheat the feed with waste heat, the biggest saving left.</li><li>Optimize the feed stage locations.</li><li>Account for real tray efficiency. The model assumes equilibrium stages and fixed pressures, so a real column needs more trays.</li></ul>
+<p class="note">Fall 2026. Built with Aspen Plus V12.1 and Excel.</p></div>
+</div>
+<nav class="pager" aria-label="Projects"><a href="#projects">All projects</a><a href="#exchanger">Next: Heat exchanger</a></nav>
+</div></section>
+
+<section class="band" id="exchanger" data-view><div class="in">
+<h2>Heat exchanger experiment and digital twin</h2>
+<p class="lead">A teammate and I ran a designed experiment on NC State's double pipe heat exchanger, then built a physics-based model to see if it could predict the rig without any fitted parameters. We worked through every part together, so I was hands-on with the experiment, the statistics, the models and the safety review.</p>
+<div class="kpi">
+<div><b>1.1 °C</b><span>average hot outlet error on valid trials</span></div>
+<div><b>63%</b><span>of the variation in UA comes from hot flow</span></div>
+<div><b>0</b><span>fitted parameters in the digital twin</span></div>
+</div>
+<div class="shots">
+<figure class="wide"><img src="rig-exchanger.jpg" width="1600" height="860" alt="The double pipe heat exchanger: a long insulated loop of pipe on a wooden bench, with temperature sensor wires and a readout box."><figcaption>The exchanger is the insulated loop. The black box reads the six temperature sensors.</figcaption></figure>
+<figure><img src="rig-valves.jpg" width="1000" height="800" alt="Steel valve manifold with three black handles."><figcaption>These valves set the direction of the cold water. We ran every trial counter-current.</figcaption></figure>
+<figure><img src="rig-meter.jpg" width="1000" height="800" alt="A steel-framed flow meter with a graduated glass scale."><figcaption>One of the two flow meters we used to set each trial.</figcaption></figure>
+</div>
+<div class="two top">
+<div><h3>16 trials, 12 we could trust</h3>
+<div class="runs" role="img" aria-label="Grid of 16 trials. The four at the lowest hot flow are marked as failed."><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></div>
+<div class="ax"><span>Cold flow, 4 L/min</span><span>7 L/min</span></div>
+<p style="margin-top:12px">Each row is one hot flow, from 5 L/min at the top to 2 at the bottom. The four dashed trials at the lowest hot flow failed our energy balance check, probably because the hot flow meter is unreliable that low, so we left them out. The other 12 closed with about 5% mean error.</p></div>
+<div><h3>What drives heat transfer</h3>
+<div class="bar on"><div><span>Hot flow</span><span>63% of UA variation</span></div><i style="width:63%"></i></div>
+<div class="bar"><div><span>Cold flow</span><span>34%</span></div><i style="width:34%"></i></div>
+<p>This comes from a two-way ANOVA in JMP (hot flow p &lt; 0.0001, R² = 0.98). UA is the exchanger's overall ability to transfer heat. We also found that drift in the hot inlet temperature was hiding cold flow's effect on heat duty.</p></div>
+</div>
+<div class="two charts">
+<div><h3>Predicted vs. measured, °C</h3><svg class="ch" viewBox="0 0 480 450" role="img" aria-label="Predicted against measured outlet temperatures for the 12 valid trials. Points sit close to the line of perfect agreement."><g class="ax2"><path d="M58 22V392M58 392H458"/><text x="58" y="415" text-anchor="middle">15</text><text x="50" y="398" text-anchor="end">15</text><path d="M191 22V392M58 269H458"/><text x="191" y="415" text-anchor="middle">25</text><text x="50" y="275" text-anchor="end">25</text><path d="M325 22V392M58 145H458"/><text x="325" y="415" text-anchor="middle">35</text><text x="50" y="151" text-anchor="end">35</text><path d="M458 22V392M58 22H458"/><text x="458" y="415" text-anchor="middle">45</text><text x="50" y="28" text-anchor="end">45</text><text x="258" y="443" text-anchor="middle">Measured, °C</text></g><path class="id" d="M58 392L458 22"/><circle class="h" cx="338.0" cy="147.5" r="6"/><circle class="c" cx="179.3" cy="262.0" r="6"/><circle class="h" cx="318.0" cy="169.6" r="6"/><circle class="c" cx="154.0" cy="287.3" r="6"/><circle class="h" cx="298.5" cy="185.4" r="6"/><circle class="c" cx="138.0" cy="304.7" r="6"/><circle class="h" cx="287.3" cy="196.5" r="6"/><circle class="c" cx="128.7" cy="316.0" r="6"/><circle class="h" cx="365.6" cy="104.6" r="6"/><circle class="c" cx="202.0" cy="230.3" r="6"/><circle class="h" cx="358.0" cy="127.0" r="6"/><circle class="c" cx="186.0" cy="256.3" r="6"/><circle class="h" cx="340.7" cy="146.0" r="6"/><circle class="c" cx="167.3" cy="280.1" r="6"/><circle class="h" cx="319.3" cy="161.6" r="6"/><circle class="c" cx="144.7" cy="298.6" r="6"/><circle class="h" cx="384.7" cy="78.0" r="6"/><circle class="c" cx="235.3" cy="215.1" r="6"/><circle class="h" cx="394.0" cy="98.3" r="6"/><circle class="c" cx="211.3" cy="238.9" r="6"/><circle class="h" cx="371.3" cy="122.5" r="6"/><circle class="c" cx="186.0" cy="266.0" r="6"/><circle class="h" cx="304.7" cy="174.5" r="6"/><circle class="c" cx="136.7" cy="307.8" r="6"/><text class="th" x="351" y="191" text-anchor="start">Hot outlet</text><text class="tc" x="185" y="343">Cold outlet</text></svg><p>Points on the dashed line are perfect predictions. The average miss was 1.1 °C at the hot outlet and 1.2 °C at the cold outlet, with nothing tuned to match.</p></div>
+<div><h3>Hot inlet temperature, °C</h3><svg class="ch" viewBox="0 0 480 450" role="img" aria-label="Hot inlet temperature over 50 minutes. It holds near 56 degrees, then falls to 49 in the last run."><g class="ax2"><path d="M58 392H458"/><text x="50" y="398" text-anchor="end">48</text><path d="M58 318H458"/><text x="50" y="324" text-anchor="end">50</text><path d="M58 244H458"/><text x="50" y="250" text-anchor="end">52</text><path d="M58 170H458"/><text x="50" y="176" text-anchor="end">54</text><path d="M58 96H458"/><text x="50" y="102" text-anchor="end">56</text><path d="M58 22H458"/><text x="50" y="28" text-anchor="end">58</text><text x="58" y="415" text-anchor="middle">0</text><text x="138" y="415" text-anchor="middle">10</text><text x="218" y="415" text-anchor="middle">20</text><text x="298" y="415" text-anchor="middle">30</text><text x="378" y="415" text-anchor="middle">40</text><text x="458" y="415" text-anchor="middle">50</text><text x="258" y="443" text-anchor="middle">Minutes since the first run</text></g><path class="ln" d="M58.0 125.6L82.0 136.7L98.0 121.9L186.0 99.7L218.0 99.7L234.0 99.7L250.0 99.7L282.0 99.7L306.0 99.7L330.0 103.4L354.0 103.4L370.0 107.1L394.0 107.1L426.0 107.1L442.0 140.4L458.0 355.0"/><circle class="h" cx="58.0" cy="125.6" r="5"/><circle class="h" cx="82.0" cy="136.7" r="5"/><circle class="h" cx="98.0" cy="121.9" r="5"/><circle class="h" cx="186.0" cy="99.7" r="5"/><circle class="h" cx="218.0" cy="99.7" r="5"/><circle class="h" cx="234.0" cy="99.7" r="5"/><circle class="h" cx="250.0" cy="99.7" r="5"/><circle class="h" cx="282.0" cy="99.7" r="5"/><circle class="h" cx="306.0" cy="99.7" r="5"/><circle class="h" cx="330.0" cy="103.4" r="5"/><circle class="h" cx="354.0" cy="103.4" r="5"/><circle class="h" cx="370.0" cy="107.1" r="5"/><circle class="h" cx="394.0" cy="107.1" r="5"/><circle class="h" cx="426.0" cy="107.1" r="5"/><circle class="h" cx="442.0" cy="140.4" r="5"/><circle class="h" cx="458.0" cy="355.0" r="5"/><text class="th" x="438" y="361" text-anchor="end">49 °C in run 16</text></svg><p>The heater is rated at 4.5 kW, but 10 of the 12 valid runs moved more heat than that. The inlet held near 56 °C, then dropped in the last run.</p></div>
+</div>
+<figure class="sheet"><h3>P&amp;ID of the rig</h3>
+<div tabindex="0" role="group" aria-label="P&amp;ID, scrolls sideways on small screens"><img src="hx-pid.png" width="1685" height="1099" alt="P&amp;ID showing the water heater, pump, flow meters, double pipe exchanger E-101, six temperature sensors and the cold water valves."></div>
+<figcaption class="note">Drawn from a photo walkdown of the rig, with 20 tagged items. E-101 is the exchanger and TI-1 to TI-6 are the temperature sensors.</figcaption></figure>
+<h3 class="sub">The full story</h3>
+<div>
+<div class="two">
+<div><h3>The digital twin</h3>
+<p>The Python and Excel model combines effectiveness-NTU, Dittus-Boelter, Darcy-Weisbach pressure drop and an exact counter-current temperature profile.</p>
+<p>A Wilson plot split the tube side and annulus side resistances, and traced an 11% overprediction of UA to the tube side correlation.</p></div>
+<div><h3>Modeling the hot water tank</h3>
+<p>We built a MATLAB model of the tank, coupled to the exchanger, and fitted it to runs 1 to 15. It matched the hot inlet within 0.35 °C RMSE.</p>
+<p>It did not predict the sudden drop to 49 °C in run 16. The model assumes the tank is fully mixed, so that is the first thing I would revisit.</p></div>
+<div><h3>Safety review</h3>
+<p>We used the P&amp;ID to run a small HAZOP covering 11 deviations across 3 nodes. It flagged:</p>
+<ul><li>a positive displacement pump that could deadhead against a closed valve</li><li>a power strip under the water lines</li><li>a manifold bypass the flow meter cannot detect</li></ul></div>
+<div><h3>Limits and what I learned</h3>
+<ul><li>Pressure drop is model only, since the rig has no pressure gauges.</li><li>We could not identify heater power from the data.</li><li>Most Wilson fits at a single flow look stronger but use only 3 or 4 points each, so we report the combined fit (R² = 0.946).</li></ul>
+<p>Checking the data first mattered most. Without the energy balance screen and the heater finding, some results would have looked like model error.</p>
+<p class="note">Fall 2026. Built with Python, MATLAB, Excel and JMP.</p></div>
+</div>
+</div>
+<nav class="pager" aria-label="Projects"><a href="#projects">All projects</a><a href="#car">Next: Chem-E-Car</a></nav>
+</div></section>
+
+<section class="band" id="car" data-view><div class="in">
+<h2>Chem-E-Car parts and stopping system</h2>
+<p class="lead">I'm a stopping team engineer on NC State's AIChE Chem-E-Car team. A chemical reaction tells the car when to stop, and I design the parts that hold that reaction and protect the electronics around it.</p>
+<div class="parts">
+<figure><img src="part-box.png" width="800" height="760" alt="Rendered model of the electronics enclosure, a rectangular box with an overhanging top and one open side."><h3>Electronics enclosure</h3><p>Shields the Arduino from condensation.</p><p class="note">103 × 86 × 50 mm, 3 mm walls</p></figure>
+<figure><img src="part-cover.png" width="800" height="760" alt="Rendered model of the dropper cover, a tall square tube with a round opening near the bottom."><h3>Dropper cover</h3><p>Encloses the dropper.</p><p class="note">245 mm tall, 60 mm square, 47 mm round opening</p></figure>
+<figure><img src="part-stop.png" width="800" height="760" alt="Rendered model of the stopping piece, an upright plate with a shelf that has one round hole."><h3>Dropper holder</h3><p>Holds the dropper in place over the beaker.</p><p class="note">120 mm tall, 19.5 mm dropper hole</p></figure>
+</div>
+<h3 class="sub">On the car</h3>
+<div class="shots pair">
+<figure><img src="car-box.jpg" width="700" height="959" alt="The grey 3D printed electronics box on the car, with circuit boards inside and a push button on top."><figcaption>The electronics box on the car, holding the Arduino and relay board, with a push button on top.</figcaption></figure>
+<figure><img src="car-cover.jpg" width="700" height="959" alt="The tall black 3D printed dropper cover standing on the car next to a white container."><figcaption>The dropper cover in place on the car.</figcaption></figure>
+</div>
+<div class="code"><h3>What powers the car</h3>
+<p>Thermoelectric generators (TEGs) turn a temperature difference into electricity to run the car.</p>
+<ul><li><strong>Hot side:</strong> potassium iodide speeds up the breakdown of hydrogen peroxide into water and oxygen (2 H₂O₂ → 2 H₂O + O₂), which brings the mix close to boiling.</li>
+<li><strong>Cold side:</strong> dry ice in ethanol. The dry ice turns straight to gas, and the ethanol spreads the cold evenly.</li></ul></div>
+<div class="code"><h3>How the car starts and stops</h3>
+<ol class="flow"><li><b>Waiting</b>Motor off until someone presses the button.</li><li><b>Running</b>Motor on. The Arduino checks the light sensor about 20 times a second.</li><li><b>Done</b>Motor off for good. Only a reset can start it again.</li></ol>
+<p>A sulfur clock reaction stops the car: sodium thiosulfate and citric acid start out clear, then turn cloudy as fine sulfur forms and blocks the light. I wrote the Arduino Nano code that watches it through a photoresistor and cuts motor power with a relay. The run ends when the sensor reading falls below a set threshold, or when someone presses the button again as an emergency stop. The motor cannot switch back on by itself, which competition rules require. The code also logs time, sensor voltage and relay state on every pass.</p></div>
+<div class="panel"><h3>What made the difference</h3>
+<ul><li>The double containment parts, including the pipe covers and electronics enclosure, were key to the car <strong>passing safety inspection</strong>.</li>
+<li>Tighter tolerances between the dropper port and the beaker cut liquid volume loss <strong>60% in trials</strong>.</li>
+<li>Epoxy and neoprene seals reduce condensation and leaks around the reaction.</li></ul>
+<p class="note">August 2026 to present. Designed in Autodesk Fusion, 3D printed and controlled by an Arduino Nano.</p>
+</div>
+<nav class="pager" aria-label="Projects"><a href="#projects">All projects</a><a href="#goniometer">Next: Goniometer</a></nav>
+</div></section>
+
+<section class="band" id="goniometer" data-view><div class="in">
+<h2>FTA1000 goniometer restoration</h2>
+<p class="lead">At a faculty member's request, I am restoring an out-of-service FTA1000 contact angle goniometer at NC State. The instrument photographs a drop of liquid to measure contact angle and surface tension. I am designing, building and testing a replacement control system and software for it.</p>
+<dl class="facts"><div><dt>Requested by</dt><dd>NC State faculty</dd></div><div><dt>My role</dt><dd>Design, build and testing</dd></div><div><dt>Started</dt><dd>November 2026</dd></div><div><dt>Status</dt><dd>In development, bench testing</dd></div></dl>
+<div class="kpi"><div><b>Under $100</b><span>in parts for the replacement controller</span></div><div><b>$10,000</b><span>instrument replacement cost this aims to avoid</span></div><div><b>Within 2%</b><span>of expected surface tension, on simulated drops</span></div></div>
+<div class="shots"><figure class="wide"><img src="gon-instrument.jpg" width="1600" height="873" alt="The FTA1000 goniometer: a camera and long lens on the left, a metal sample stage in the middle, the needle assembly above it, and a silver control box with labeled cables."><figcaption>The FTA1000. The camera and lens are on the left, the sample stage is in the middle with the needle above it, and the silver box is the original controller. Its cables are labeled light, tip Z and pump.</figcaption></figure></div>
+<figure class="draw"><svg viewBox="0 0 560 300" role="img" aria-label="A drop on a flat surface between a light and a camera, with a needle above it. The contact angle is marked where the drop meets the surface."><g fill="none" stroke="#5a4438" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M274 20h12v52l-6 14-6-14z" fill="#fffaf3"/><path d="M190 230A95.800 95.800 0 0 1 370 230Z" fill="#c3d2d6" stroke="#4f7180"/><path d="M110 230H450"/>
+<rect x="26" y="168" width="52" height="58" rx="14" fill="#fffaf3"/><path d="M92 182l14-5M92 197h16M92 212l14 5" stroke="#b98f6b"/><rect x="484" y="170" width="54" height="54" rx="14" fill="#fffaf3"/><path d="M484 184h-16v26h16" fill="#fffaf3"/>
+<path d="M190 230L229 122" stroke="#8f4650"/><path d="M232 230A42 42 0 0 0 204.400 190.500" stroke="#8f4650"/></g>
+<g font-family="Nunito Sans,Arial,sans-serif" font-weight="700" font-size="19" fill="#5a4438" text-anchor="middle"><text x="52" y="256">Light</text><text x="511" y="256">Camera</text><text x="328" y="52">Needle</text><text x="280" y="262">Surface</text><text x="146" y="140" fill="#8f4650">Contact angle</text></g></svg><figcaption>The camera sees the drop's outline, and the software works out the contact angle and surface tension from its shape.</figcaption></figure>
+<figure class="build"><img src="gon-controller.jpg" width="1400" height="1368" alt="A red CNC shield on an Arduino Uno, wired to two green DE-9 connector boards and a 12 volt power jack."><figcaption><h3>Replacement controller</h3><p>An Arduino Uno under a red CNC shield, with two motor drivers under silver heat sinks. The two green boards plug into the pump and needle motor cables, and the black jack brings in 12 V.</p></figcaption></figure>
+<div class="two">
+<div><h3>The problem</h3><p>The original control box blows its fuse when all the cables are connected, and the manuals have no schematic, pinout or fuse rating. Instead of repairing the box, I'm bypassing it with my own controller and software.</p></div>
+<div><h3>Reverse engineering the wiring</h3><p>I traced what each port runs, then used a multimeter to find the motor coils. The pump and needle motors use pins 2 and 3 for one coil and 4 and 5 for the other, at about 12 to 13 ohms each.</p></div>
+<div><h3>Controller design</h3><p>I built it from an Arduino Uno, a CNC shield and two A4988 drivers, one each for the pump and needle motors. I set each driver to about 0.38 A to match the motors, wired the connectors, and checked the 12 V supply and polarity before powering it on.</p></div>
+<div><h3>The software</h3><p>I built a Python program to replace the original software, using Claude as a coding assistant. It is designed to control the camera, motors and light, and it calculates contact angle, surface tension and surface energy. It fits the Young-Laplace equation to the shape of the drop and exports the results.</p></div>
+</div>
+<h3 class="sub">The program, in simulation mode</h3>
+<div class="shots">
+<figure><img src="gon-angle.png" width="800" height="730" alt="Program view of a simulated drop on a surface, with curves fitted to its edge and a contact angle of 75.9 degrees." loading="lazy"><figcaption><strong>Contact angle:</strong> it measured 75.9° on a simulated drop set to 75°.</figcaption></figure>
+<figure><img src="gon-tension.png" width="800" height="730" alt="Program view of a simulated drop hanging from a needle, with its outline traced and a surface tension of 71.32 millinewtons per meter." loading="lazy"><figcaption><strong>Surface tension:</strong> it measured 71.3 mN/m on a simulated water drop set to 72.0.</figcaption></figure>
+</div>
+<figure class="sheet"><h3>The full window</h3><div tabindex="0" role="group" aria-label="Program window, scrolls sideways on small screens"><img src="gon-app.png" width="1280" height="800" alt="The full program window, with the drop on the left and analysis settings and results on the right." loading="lazy"></div>
+<figcaption class="note">Tabs cover setup, the pump, the stage and light, analysis, calibration, results and surface energy.</figcaption></figure>
+<h3 class="sub">Project status</h3>
+<div class="two">
+<div><h3>Completed</h3><ul><li>Motor wiring mapped and checked</li><li>Controller built and powered on without the motors</li><li>Arduino code running on the board</li><li>Analysis tested on simulated drops</li></ul></div>
+<div><h3>Next steps</h3><ul><li>Run the pump motor, then the needle motor</li><li>Connect the instrument's camera</li><li>Identify the backlight, then fix or replace it</li><li>Calibrate and measure real drops</li></ul></div>
+</div>
+<p class="note">November 2026 to present. Built with Python, Arduino and a multimeter.</p>
+<nav class="pager" aria-label="Projects"><a href="#projects">All projects</a><a href="#water">Next: Water network</a></nav>
+</div></section>
+
+<section class="band" id="water" data-view><div class="in">
+<h2>Water distribution network</h2>
+<p class="lead">In a team of five, we built a gravity-fed pipe grid that sends water from a tank 5 ft up to three containers at the same rate. It won <strong>first place in its category</strong> at FEDD, NC State's first-year design day. I designed the pipe fittings in SolidWorks and managed the team's $40 budget.</p>
+<div class="shots">
+<figure><img src="water-epanet.png" width="900" height="576" alt="EPANET model: one supply tank feeding a looped grid of pipes with three outlets."><figcaption>We modeled the grid in EPANET, which predicted nearly equal flow at all three outlets.</figcaption></figure>
+<figure><img src="water-fittings.jpg" width="900" height="576" alt="SolidWorks models of a four-way cross fitting and a three-way corner fitting."><figcaption>Two of the fittings I designed in SolidWorks. We 3D printed them in PPA plastic.</figcaption></figure>
+<figure><img src="water-build.jpg" width="900" height="576" alt="The finished pipe grid taped to a white board."><figcaption>The finished network. We sealed leaking joints with caulk and tape.</figcaption></figure>
+<figure><img src="water-result.jpg" width="900" height="576" alt="Three clear containers partly filled with water to similar levels."><figcaption>All three containers filled at the same time, within about 0.25 L of each other.</figcaption></figure>
+</div>
+<div class="panel"><h3>How we did it</h3>
+<ul><li>We chose a looped grid over branches because water can take several paths, which helps balance pressure between users.</li>
+<li>The rules called for 18 to 24 one-foot pipes, joined with custom printed fittings.</li>
+<li>To find leaks, we cut holes around the fittings and isolated the joints that were failing.</li></ul>
+<p class="note">January to May 2026. Built with EPANET and SolidWorks.</p>
+</div>
+<nav class="pager" aria-label="Projects"><a href="#projects">All projects</a><a href="#catering">Next: Catering waste</a></nav>
+</div></section>
+
+
+<section class="band" id="catering" data-view><div class="in">
+<h2>Cutting catering waste</h2>
+<p class="lead">I manage catering at Baba Ghannouj, a restaurant in Durham. For a weekly corporate lunch, I tracked what we brought and what was left, treated it like a process, and cut the waste by more than half.</p>
+<div class="kpi">
+<div><b>16.8%</b><span>of food cost wasted, first 6 lunches</span></div>
+<div><b>7.3%</b><span>of food cost wasted, next 3 lunches</span></div>
+<div><b>$1,300</b><span>estimated savings per year</span></div>
+</div>
+<div class="two">
+<div><h3>Food cost wasted at each lunch</h3>
+<div class="bar"><div><span>Lunch 1</span><span>14.0%</span></div><i style="width:52.0%"></i></div>
+<div class="bar"><div><span>Lunch 2</span><span>14.0%</span></div><i style="width:52.0%"></i></div>
+<div class="bar"><div><span>Lunch 3</span><span>26.8%</span></div><i style="width:99.4%"></i></div>
+<div class="bar"><div><span>Lunch 4</span><span>19.7%</span></div><i style="width:73.0%"></i></div>
+<div class="bar"><div><span>Lunch 5</span><span>19.7%</span></div><i style="width:73.0%"></i></div>
+<div class="bar"><div><span>Lunch 6</span><span>6.5%</span></div><i style="width:24.0%"></i></div>
+<div class="bar on"><div><span>Lunch 7</span><span>6.5%</span></div><i style="width:24.0%"></i></div>
+<div class="bar on"><div><span>Lunch 8</span><span>10.4%</span></div><i style="width:38.5%"></i></div>
+<div class="bar on"><div><span>Lunch 9</span><span>5.5%</span></div><i style="width:20.5%"></i></div>
+<p class="note">Protein and vegetable cost only. Maroon bars are after I changed how much we brought.</p></div>
+<div><h3>What I did</h3>
+<ul><li>Logged pounds brought and left over for chicken, lamb and vegetables at 9 lunches of about 120 to 180 guests.</li>
+<li>Stopped bringing the same amount every week. I used my Solver model as the starting point, then adjusted each item from there.</li>
+<li>Every item still had some left over at all 9 lunches, so the cuts never ran us out of food.</li></ul>
+<h3>The Excel Solver model</h3>
+<p>I built a linear programming model that picks how many pounds of each item to bring. It weighs the profit from one more bowl against the cost of food left over, using what sold in past weeks.</p>
+<p>It gives separate plans for busier and slower weeks, plus a prep list for the sides.</p>
+<h3>Limits</h3>
+<p>Three lunches is a small sample. I would log more weeks to see if the drop holds.</p></div>
+</div>
+<nav class="pager" aria-label="Projects"><a href="#projects">All projects</a><a href="#distillation">Next: Distillation</a></nav>
+</div></section>
+
+<section class="band" id="experience" data-view><div class="in">
+<h2>Experience and education</h2>
+<article class="proj"><div><h3>Chem-E-Car Team</h3><p class="note">Stopping team engineer, AIChE at NC State<br>August 2026 to present</p></div>
+<ul><li>Design and 3D print containment parts that helped the car pass safety inspection.</li><li>Cut liquid volume loss <strong>60% in trials</strong> with a redesigned stopping box.</li><li>Wrote the Arduino code that stops the car when the reaction turns cloudy. <a href="#car">See the project</a></li></ul></article>
+<article class="proj"><div><h3>FTA1000 instrument restoration</h3><p class="note">Faculty-requested project, NC State<br>November 2026 to present</p></div>
+<ul><li>Mapped the motor wiring of an out-of-service goniometer by multimeter, with no schematics available.</li><li>Built a replacement Arduino controller for <strong>under $100</strong> in parts, now in bench testing.</li><li>Developed Python software to run the instrument and analyze drops. <a href="#goniometer">See the project</a></li></ul></article>
+<article class="proj"><div><h3>Baba Ghannouj</h3><p class="note">Catering manager and cashier<br>July 2025 to present</p></div>
+<ul><li>Lead a team of 4 for weekly corporate catering of 150+ guests.</li><li>Plan and run catering for 110+ events, weddings and corporate clients.</li><li>Cut food cost waste at a weekly corporate lunch. <a href="#catering">See the project</a></li></ul></article>
+<article class="proj"><div><h3>NC State University</h3><p class="note">B.S. in Chemical Engineering<br>Expected May 2028</p></div>
+<ul><li><strong>GPA 3.86.</strong> Dean's List, Fall 2025 and Spring 2026.</li><li>Coursework includes transport processes, chemical process thermodynamics, chemical process principles and chemical engineering analysis.</li></ul></article>
+<h2 class="sk">Skills</h2>
+<div class="skills"><div><h3>Programming and data</h3><p class="tools">Python, MATLAB, Arduino, Excel and Solver, JMP</p><p>Modeling, data analysis, design of experiments (DOE), ANOVA and linear programming</p></div><div><h3>Process simulation</h3><p class="tools">Aspen Plus, EPANET</p><p>Distillation and separations design, recycle convergence and process troubleshooting</p></div><div><h3>Process engineering</h3><p class="tools">P&amp;ID, HAZOP, process economics</p><p>Mass and energy balances, heat transfer, fluid mechanics and phase equilibria (VLE)</p></div><div><h3>CAD and prototyping</h3><p class="tools">SolidWorks, Autodesk Fusion, 3D printing</p><p>Part design, motor control, sensors, wiring and multimeter testing</p></div><div><h3>Leadership and business</h3><p class="tools">Team leadership, client and vendor coordination</p><p>Financial planning and inventory optimization</p></div></div>
+</div></section>
+<section class="band" id="contact" data-view><div class="in"><h2>Get in touch</h2><p class="lead">Email is the best way to reach me.</p>
+<div class="two reach"><div><h3>Email</h3><a href="mailto:lmghanay@ncsu.edu">lmghanay@ncsu.edu</a></div><div><h3>Phone</h3><a href="tel:+19194342773">(919) 434-2773</a></div><div><h3>LinkedIn</h3><a href="https://www.linkedin.com/in/luay-ghanayem-0021b02b8">View my LinkedIn profile</a></div></div></div></section>
+</main>
+<footer><p>Luay Ghanayem, chemical engineering student at NC State University</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const views=[...document.querySelectorAll('[data-view]')],tabs=[...document.querySelectorAll('[data-for]')];
+const N={home:'Luay Ghanayem',projects:'Projects',distillation:'Distillation',exchanger:'Heat exchanger',car:'Chem-E-Car',goniometer:'Goniometer',water:'Water network',catering:'Catering waste',experience:'Experience',contact:'Contact'};
+document.documentElement.classList.add('js');
+
+// ---- Background: streamlines of ideal flow around cylinders. Each page has its own arrangement [x, y, radius].
+const F={home:[],projects:[[.86,.2,.13],[.1,.86,.1]],distillation:[[.62,.2,.07],[.78,.2,.07],[.94,.2,.07]],exchanger:[[.9,.16,.1],[.72,.3,.06],[.06,.7,.08]],
+car:[[.82,.24,.14],[.12,.8,.07]],goniometer:[[.84,.22,.15],[.08,.72,.06]],water:[[.7,.16,.06],[.9,.26,.1],[.08,.6,.06]],catering:[[.88,.22,.12],[.7,.12,.04]],experience:[[.8,.2,.12],[.95,.5,.07]],contact:[[.72,.68,.17],[.3,.8,.08]]};
+const cv=$('flow'),cx=cv.getContext('2d'),me=document.querySelector('.me');
+let W=0,H=0,now=null,t=0,last=0,rush=0;const ob=[0,1,2].map(()=>({x:0,y:0,r:0}));
+const size=()=>{const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+const goal=k=>{
+  if(now==='home'&&k===0){const b=me.getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2,r:b.width/2+16}}
+  const g=(F[now]||[])[k];return g?{x:g[0]*W,y:g[1]*H,r:g[2]*Math.min(W,1100)}:{x:ob[k].x,y:ob[k].y,r:0};
+};
+const bend=(x,s,r)=>{ // height of the streamline that starts at offset s, for a cylinder of radius r
+  const g=s<0?-1:1;let y=g*Math.max(Math.abs(s),r);
+  for(let i=0;i<7;i++)y=(y+s+y*r*r/(x*x+y*y+.001))/2;
+  return y-s;
+};
+const draw=()=>{
+  cx.clearRect(0,0,W,H);
+  const gap=W<700?30:27,step=W<700?12:16;
+  for(let i=-2,y0=-gap*2;y0<H+gap*2;i++,y0+=gap){
+    const p=new Path2D;
+    for(let x=-step;x<=W+step;x+=step){
+      let y=y0+gap/2;const s=y;
+      for(const o of ob)if(o.r>1)y+=bend(x-o.x,s-o.y,o.r);
+      y+=7*Math.sin(x*.0045+t*.35+i*.3);
+      x<0?p.moveTo(x,y):p.lineTo(x,y);
+    }
+    cx.setLineDash([]);cx.lineWidth=1;cx.strokeStyle=W<700?'rgba(166,128,98,.17)':'rgba(166,128,98,.23)';cx.stroke(p);
+    if(((i%3)+3)%3===0){cx.setLineDash([90,560]);cx.lineDashOffset=-(t*46+i*137);cx.lineWidth=1.5;cx.strokeStyle=W<700?'rgba(143,70,80,.16)':'rgba(143,70,80,.25)';cx.stroke(p)}
+  }
+};
+const tick=ms=>{
+  requestAnimationFrame(tick);
+  if(document.hidden||ms-last<30)return;
+  const d=Math.min((ms-last)/1000,.06);last=ms;rush*=Math.exp(-d*2.2);t+=d*(1+rush);
+  ob.forEach((o,k)=>{const g=goal(k),e=now==='home'&&k===0&&o.lock?1:1-Math.exp(-d*4.5);if(o.r<1&&g.r){o.x=g.x;o.y=g.y}o.x+=(g.x-o.x)*e;o.y+=(g.y-o.y)*e;o.r+=(g.r-o.r)*e;o.lock=now==='home'&&Math.abs(g.r-o.r)<1.5});
+  draw();
+};
+const settle=()=>{ob.forEach((o,k)=>Object.assign(o,goal(k)));draw()};
+addEventListener('resize',()=>{size();if(still)settle()});
+if(still)addEventListener('scroll',()=>{if(now==='home')settle()},{passive:true});
+
+// ---- Pages
+const pick=()=>views.find(v=>v.id===location.hash.slice(1))||views[0];
+const swap=on=>{
+  now=on.id;views.forEach(v=>v.hidden=v!==on);
+  const m=['home','experience','contact'].includes(now)?now:'projects';
+  tabs.forEach(a=>a.dataset.for===m?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(still)settle();
+};
+// The sweep: two curved sheets rise, cover the page, then lift away
+const veil=$('veil'),sheets=[...veil.querySelectorAll('path')],label=$('veil-name');let run=0;
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const sheet=(el,a,b)=>{ // covers from height a (top edge) to height b (bottom edge); edges bow while they move
+  const c=y=>14*Math.sin(Math.PI*Math.min(1,Math.max(0,y/100)));
+  el.setAttribute('d',`M0 ${a}Q50 ${a-c(a)} 100 ${a}V${b}Q50 ${b-c(b)} 0 ${b}Z`);
+};
+const go=()=>{
+  const on=pick();if(on.id===now&&!run)return;
+  if(still||document.hidden){swap(on);scrollTo(0,0);return}
+  const id=++run;let done=false,s=null;label.textContent=N[on.id];veil.style.visibility='visible';rush=9;
+  const frame=ms=>{
+    if(id!==run)return;s??=ms;const u=(ms-s)/1150;
+    sheets.forEach((el,k)=>{const q=u-k*.07,up=ease(Math.min(1,Math.max(0,q/.42))),off=ease(Math.min(1,Math.max(0,(q-.5+k*.14)/.43)));sheet(el,100-up*100,100-off*100)});
+    const f=Math.min(1,Math.max(0,(u-.26)/.16))*(1-Math.min(1,Math.max(0,(u-.6)/.14)));label.style.opacity=f;label.style.transform=`translateY(${(1-Math.min(1,Math.max(0,(u-.26)/.2)))*18-Math.max(0,u-.6)*70}px)`;
+    if(!done&&u>.5){done=true;swap(on);scrollTo({top:0,behavior:'instant'})}
+    if(u<1.02)requestAnimationFrame(frame);
+    else{veil.style.visibility='hidden';run=0}
+  };
+  requestAnimationFrame(frame);
+};
+addEventListener('hashchange',go);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&run){run=0;veil.style.visibility='hidden';swap(pick())}});
+size();swap(pick());settle();if(!still)requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
