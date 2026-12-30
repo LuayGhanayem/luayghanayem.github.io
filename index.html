@@ -299,7 +299,7 @@ footer{padding:24px max(5vw,16px);margin-top:24px}footer p{margin:auto;max-width
 <div><h3>The problem</h3><p>The original control box blows its fuse when all the cables are connected, and the manuals have no schematic, pinout or fuse rating. Instead of repairing the box, I'm bypassing it with my own controller and software.</p></div>
 <div><h3>Reverse engineering the wiring</h3><p>I traced what each port runs, then used a multimeter to find the motor coils. The pump and needle motors use pins 2 and 3 for one coil and 4 and 5 for the other, at about 12 to 13 ohms each.</p></div>
 <div><h3>Controller design</h3><p>I built it from an Arduino Uno, a CNC shield and two A4988 drivers, one each for the pump and needle motors. I set each driver to about 0.38 A to match the motors, wired the connectors, and checked the 12 V supply and polarity before powering it on.</p></div>
-<div><h3>The software</h3><p>I built a Python program to replace the original software, using Claude as a coding assistant. It is designed to control the camera, motors and light, and it calculates contact angle, surface tension and surface energy. It fits the Young-Laplace equation to the shape of the drop and exports the results.</p></div>
+<div><h3>The software</h3><p>I built a Python program to replace the original software. It is designed to control the camera, motors and light, and it calculates contact angle, surface tension and surface energy. It fits the Young-Laplace equation to the shape of the drop and exports the results.</p></div>
 </div>
 <h3 class="sub">The program, in simulation mode</h3>
 <div class="shots">
